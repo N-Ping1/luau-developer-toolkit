@@ -1,69 +1,44 @@
 
-# Luau Developer Toolkit
+# Getting Started
 
-An open-source collection of reusable Luau utilities, modules, and development resources for Roblox developers.
+## Requirements
 
-## About
+- Roblox Studio
+- Basic knowledge of Luau
+- A Roblox experience for testing the modules
 
-Luau Developer Toolkit is a modular collection of helper functions designed to simplify common development tasks in Roblox Studio.
+## Installing the Toolkit
 
-The project focuses on reusable code, straightforward implementation, and accessible documentation.
+### Step 1: Download the repository
 
-## Features
+Download the repository using GitHub's Code button or clone it using Git.
 
-### Table Utilities
-- Shallow table copying
-- Deep table copying
-- Duplicate removal
-- Table merging
-- Entry counting
-- Value searching
+### Step 2: Open Roblox Studio
 
-### Math Utilities
-- Value clamping
-- Linear interpolation
-- Number rounding
-- Range conversion
-- Percentage calculations
-- Degree and radian conversion
+Open your Roblox experience.
 
-### Player Utilities
-- Character retrieval
-- Humanoid retrieval
-- Root part retrieval
-- Player health checks
-- Player searching
-- Connected player counting
+### Step 3: Create the toolkit folder
 
-### Data Utilities
-- Number validation
-- Array validation
-- Type checking
-- Required key validation
-- String validation
-- Custom validation functions
+Inside ReplicatedStorage, create a Folder named:
 
-## Repository Structure
+LuauDeveloperToolkit
 
-```text
-src/
-├── Utilities/
-├── Math/
-├── Player/
-└── Data/
+### Step 4: Create the module folders
 
-examples/
-docs/
-```
+Inside LuauDeveloperToolkit, create:
 
-## Installation
+- Utilities
+- Math
+- Player
+- Data
 
-1. Download or clone this repository.
-2. Open Roblox Studio.
-3. Create a folder named `LuauDeveloperToolkit` inside ReplicatedStorage.
-4. Recreate the folders from the `src` directory inside it.
-5. Add each Lua source file as a ModuleScript.
-6. Require the modules in your scripts.
+### Step 5: Add the modules
+
+Create a ModuleScript for each source file and paste its corresponding code.
+
+Make sure the ModuleScript names match the original filenames without `.lua`.
+
+### Step 6: Require the modules
 
 Example:
 
@@ -72,33 +47,18 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Toolkit = ReplicatedStorage:WaitForChild("LuauDeveloperToolkit")
 
+local TableUtils = require(Toolkit.Utilities.TableUtils)
 local MathUtils = require(Toolkit.Math.MathUtils)
-
-print(MathUtils.lerp(0, 100, 0.5))
+local PlayerUtils = require(Toolkit.Player.PlayerUtils)
+local DataUtils = require(Toolkit.Data.DataUtils)
 ```
 
-## Examples
+## Testing
 
-Working usage examples are available in the `examples` directory.
+Test the modules inside Roblox Studio before using them in production experiences.
 
-## Documentation
+Use Studio's Output window to identify errors.
 
-Additional documentation and installation information can be found in the `docs` directory.
+## Support
 
-## Project Status
-
-Initial development.
-
-Features are being added, tested, and documented as the project grows.
-
-## Contributing
-
-Contributions, suggestions, and bug reports are welcome.
-
-Please open an issue before submitting major changes.
-
-## License
-
-This project is licensed under the MIT License.
-See the LICENSE file for details.
-
+Report bugs and suggest improvements through the repository's GitHub Issues section.
